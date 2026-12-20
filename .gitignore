@@ -1,0 +1,10 @@
+# Office/editor lock files
+~$*
+
+# App build/deps and secrets (also covered by app/.gitignore)
+app/node_modules/
+app/.next/
+app/.env.local
+app/.env.*.local
+app/screenshots/
+app/*.tsbuildinfo

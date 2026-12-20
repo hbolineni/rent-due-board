@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMPLEMENTATION PLAN — Rent due board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0B4F4A;--primary-dark:#083B37;--accent:#F2B134;--neutral:#F6F3EC;--ink:#16181A;--muted:#575D61;--line:#DCD5C6;--white:#FFFFFF;--radius:10px;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--neutral);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.62}
+a{color:var(--primary-dark);text-decoration-thickness:1px;text-underline-offset:2px}
+.band{background:var(--primary);color:var(--white)}
+.band-inner{max-width:980px;margin:0 auto;padding:22px 20px 40px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.brand a{color:var(--white);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--white);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-.01em;margin:34px 0 12px;max-width:20ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--white);border:1px solid rgba(255,255,255,.3)}
+.chip.draft{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:34px 20px 72px}
+main>*:first-child{margin-top:0}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.15;color:var(--primary-dark);margin:64px 0 14px;padding-top:22px;border-top:3px solid var(--primary)}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.28rem;line-height:1.25;color:var(--ink);margin:40px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 16px;padding-left:1.4em;max-width:68ch}
+li{margin:6px 0}
+li>ul,li>ol{margin:6px 0 4px}
+li.task{list-style:none;margin-left:-1.3em;position:relative;padding-left:1.7em}
+.cb{display:inline-block;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;position:absolute;left:0;top:4px;background:var(--white)}
+.cb.on{background:var(--primary);border-color:var(--primary)}
+.cb.on::after{content:"";position:absolute;left:3px;top:7px;width:9px;height:5px;border-left:2.5px solid var(--white);border-bottom:2.5px solid var(--white);transform:rotate(-45deg)}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--white);border-left:6px solid var(--primary);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;background:#EAE4D6;color:var(--ink);padding:1px 5px;border-radius:4px}
+pre{background:#10201E;color:#F3EFE6;padding:18px;border-radius:var(--radius);overflow-x:auto;font-size:.86rem;line-height:1.5}
+pre code{background:transparent;color:inherit;padding:0}
+hr{border:0;border-top:2px dashed var(--line);margin:40px 0}
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th{background:var(--primary);color:var(--white);text-align:left;font-weight:700;padding:11px 13px;vertical-align:bottom}
+td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FBF9F4}
+footer{max-width:860px;margin:0 auto;padding:0 20px 56px;color:var(--muted);font-size:.9rem}
+.cards{display:grid;gap:18px;margin-top:8px}
+.card{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 20px;text-decoration:none;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,79,74,.14);border-color:var(--primary)}
+.card .k{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.card h2{border:0;padding:0;margin:6px 0 8px;font-size:1.55rem}
+.card p{margin:0 0 10px;color:var(--ink)}
+.card .s{font-size:.86rem;color:var(--muted)}
+.lede{font-size:1.15rem;max-width:60ch;color:var(--ink);margin:10px 0 26px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (max-width:600px){main{padding:26px 16px 56px}.band-inner{padding:18px 16px 32px}body{font-size:16px}h2{margin-top:48px}}
+@media print{body{background:#fff}.band{background:#fff;color:#000}nav{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="band-inner">
+    <div class="top">
+      <div class="brand"><a href="index.html">Rent due board · documents</a></div>
+      <nav aria-label="Documents"><a href="PRD.html">PRD</a><a href="TECH-STACK.html">Tech stack</a><a href="IMPLEMENTATION-PLAN.html" aria-current="page">Implementation plan</a></nav>
+    </div>
+    <h1>IMPLEMENTATION PLAN — Rent due board</h1>
+    <div class="chips"><span class="chip draft">DRAFT</span><span class="chip">20 Dec 2026</span></div>
+  </div>
+</header>
+<main>
+<p><strong>Status: DRAFT, 20 Dec 2026.</strong> Inputs: <code>PRD.md</code> and <code>TECH-STACK.md</code>. This document answers one question: <em>in what order, and what is demonstrable at each step?</em></p>
+<blockquote><p><strong>The ordering rule, which overrides everything else:</strong> every step ends in something you can open on a phone and look at. Not &quot;the schema is migrated&quot;. Something on a screen.</p></blockquote>
+<blockquote><p><strong>The verification rule:</strong> a step is not complete until its tests have been run and the real output (command + output, or screenshot + what was changed) is pasted into <code>REPORT.md</code>. &quot;Built&quot; without &quot;tested&quot; does not count as done.</p></blockquote>
+<hr>
+<h2>0. Before the clock starts</h2>
+<p><strong>Accounts and things that must exist (10 minutes, not counted in the steps):</strong></p>
+<ul><li>Vercel account (Hobby), Supabase account (one project — the only one), a Google Cloud project for the OAuth client. PRD A-17 says the client owns the hosting and sheet accounts at handover; for tonight the pilot may run in the builder's accounts — write down which account owns each service in the README at Step 8 so the handover is a transfer, not a discovery.</li><li>One pilot Google account and one <strong>test Google Sheet</strong> seeded with the fixture: 3 buildings, 12 tenants covering paid, part paid and not paid, phone numbers, rent due, amount paid, due dates (some past, one today).</li><li>The PRD section 8 phase gates for this plan: Phase B (Steps 3–4) needs the OPEN-6/8/9/12/15/16/18 answers and Phase C (Steps 5–6) the OPEN-2/3/4/5/14 answers; the placeholder table below covers every one of them until they arrive.</li><li>All 20 open questions and the placeholder used until the client answers (each placeholder lives in <strong>one place</strong>, so the answer is an edit, not a rebuild):</li></ul>
+<div class="tablewrap"><table><thead><tr><th>PRD question</th><th>Placeholder used in this plan</th><th>Where it lives</th></tr></thead><tbody><tr><td>OPEN-2 stage list</td><td><code>Called</code>, <code>Promised</code></td><td><code>lib/rules.ts</code> → <code>STAGES</code></td></tr><tr><td>OPEN-3 promise fields</td><td>promise date required; amount optional</td><td>promise form + <code>lib/rules.ts</code></td></tr><tr><td>OPEN-4 promise broken</td><td>no automatic flag; the stage stays until the next logged action</td><td><code>lib/rules.ts</code> → <code>RULES</code></td></tr><tr><td>OPEN-5 second call</td><td>each call/promise appends one <code>Actions</code> row; <code>Stage</code> = the latest action</td><td>Step 5 write path</td></tr><tr><td>OPEN-6 what is owed</td><td>a <code>Rent Due</code> column in the sheet</td><td>sheet template</td></tr><tr><td>OPEN-7 part paid</td><td>computed from <code>Rent Due</code> vs <code>Amount Paid</code></td><td><code>lib/rules.ts</code></td></tr><tr><td>OPEN-8 cycle / due date</td><td>per-tenant <code>Due Date</code> column; monthly assumed</td><td>sheet template</td></tr><tr><td>OPEN-9 days late</td><td>counted from the due date; grace 0 days; paid shows none</td><td><code>lib/rules.ts</code> → <code>RULES</code></td></tr><tr><td>OPEN-10 arrears</td><td>current cycle only</td><td><code>lib/rules.ts</code></td></tr><tr><td>OPEN-12 currency / format</td><td>chosen by the owner at connect; default from browser locale</td><td><code>profiles</code> row</td></tr><tr><td>OPEN-13 who may see the board</td><td>one private Google sign-in per owner; RLS default-deny; no shared link</td><td>Step 2</td></tr><tr><td>OPEN-14 who records payments</td><td>the sheet (hand-edited) in Phase 1</td><td>Step 6 optional control</td></tr><tr><td>OPEN-15 devices</td><td>phone first; one scrolling column</td><td>Step 7</td></tr><tr><td>OPEN-16 scale</td><td>fixture: 3 buildings, 12 tenants</td><td>test sheet</td></tr><tr><td>OPEN-17 one owner or several</td><td>one owner account = one sheet = one board; co-owners not built</td><td>Supabase RLS (<code>TECH-STACK.md</code> §1)</td></tr><tr><td>OPEN-18 sheet layout</td><td>default template below</td><td><code>lib/sheet-mapping.ts</code> + stored mapping</td></tr><tr><td>OPEN-19 history of actions</td><td>append-only <code>Actions</code> tab keeps every row; no separate history screen tonight</td><td>sheet template</td></tr><tr><td>OPEN-20 leavers / vacant units</td><td>every <code>Tenants</code> row shows; the owner removes a leaver by deleting the row in the sheet</td><td>sheet template</td></tr></tbody></table></div>
+<p><strong>Resolved decisions this plan already follows:</strong> OPEN-1 (payment state and chase stage are two separate fields) and OPEN-11 (&quot;still to collect&quot; is unpaid money only; calls and promises never change it).</p>
+<p><strong>Sheet template (locked at Step 3, adapted per owner by header-name mapping):</strong></p>
+<ul><li>Tab <code>Tenants</code>: <code>Building | Tenant | Phone | Rent Due | Amount Paid | Due Date | Stage</code></li><li>Tab <code>Actions</code>: <code>When | Building | Tenant | Action | Stage | Promise Date | Promise Amount | By</code></li></ul>
+<hr>
+<h2>1. The steps at a glance</h2>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>What you can see on your phone at the end</th><th>Agent minutes</th></tr></thead><tbody><tr><td>1</td><td>The board URL loads and says &quot;Database: connected&quot;</td><td>20</td></tr><tr><td>2</td><td>You sign in with Google and see &quot;Connected: &lt;your sheet title&gt;&quot;</td><td>40</td></tr><tr><td>3</td><td>Your sheet's 12 tenants across 3 buildings on one page, with total</td><td>45</td></tr><tr><td>4</td><td>The same board with state, days late and total proven by tests</td><td>40</td></tr><tr><td>5</td><td>Tap &quot;Log call&quot; / &quot;Log promise&quot; → the row's stage changes on screen and in the sheet</td><td>45</td></tr><tr><td>6</td><td>Edit a payment in the sheet → refresh on phone → state and total move</td><td>30</td></tr><tr><td>7</td><td>The finished board at 375 px and 1440 px, fast, accessible</td><td>35</td></tr><tr><td>8</td><td>The runbook, gates and a 100-user burst check</td><td>20</td></tr><tr><td></td><td><strong>Total</strong></td><td><strong>275 min (≈ 4 h 35 m)</strong></td></tr></tbody></table></div>
+<p>Phases: <strong>A</strong> = Steps 1–2 (foundations: online, identity, connection). <strong>B</strong> = Steps 3–4 (PRD Phase 1, &quot;the morning picture&quot;). <strong>C</strong> = Steps 5–6 (PRD Phase 2, &quot;the chase&quot;). <strong>D</strong> = Steps 7–8 (finish and gates).</p>
+<hr>
+<h2>2. The steps in detail</h2>
+<h3>Step 1 — A live page on your phone (skeleton, deploy, database) — 20 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Next.js app (TypeScript, Tailwind), one route <code>/</code>, one <code>/api/health</code> route.</li><li>Create the <strong>single</strong> Supabase project in the region nearest the pilot owner (this choice is expensive to change later — see section 3), and pin the Vercel project's functions to the <strong>same region</strong> (<code>vercel.json</code> <code>regions</code>, per <code>TECH-STACK.md</code> §3.4) so the database lookup and the Sheets call sit on one hop.</li><li>Migration <code>0001</code>: <code>app_meta</code>, <code>profiles</code>, <code>sheet_connections</code>, <code>action_attempts</code>. RLS enabled, default-deny; the only client policy is <code>profiles: select own</code>.</li><li>Env vars in <code>.env.local</code> and Vercel: <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>TOKEN_ENCRYPTION_KEY</code>, <code>APP_URL</code>.</li><li>Deploy to Vercel Hobby.</li></ul>
+<p><strong>See on the phone:</strong> open the Vercel URL → &quot;Rent due board&quot;, and &quot;Database: connected&quot;.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Open the URL on the phone over mobile data → page loads and shows connected.</li><li><code>curl &lt;url&gt;/api/health</code> → <code>{&quot;ok&quot;:true,&quot;db&quot;:true}</code>.</li><li><code>npm run build</code>, then grep <code>.next/static</code> for the service-role key and the encryption key → <strong>0 hits</strong> (secrets never in the browser bundle).</li><li>Query <code>sheet_connections</code> with the anon key only → empty/denied (default-deny works).</li><li>Paste all four outputs in <code>REPORT.md</code>.</li></ul>
+<p><em>Why first: deploy, environment and region fail most cheaply before anything is built on top of them.</em></p>
+<hr>
+<h3>Step 2 — Sign in with Google; one sheet connected — 40 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Google Cloud: OAuth consent screen (External, Testing), OAuth client with redirect URI <code>APP_URL/auth/callback</code>, Sheets API enabled, pilot account added as test user.</li><li>Supabase Auth → Google provider (client id/secret in Supabase settings).</li><li>Sign-in card: &quot;Continue with Google&quot; with scopes <code>openid email profile spreadsheets</code>, <code>access_type=offline</code>, <code>prompt=consent</code>, PKCE via <code>@supabase/ssr</code>.</li><li><code>/auth/callback</code>: exchange code, get the user, capture <code>provider_refresh_token</code>, encrypt it (AES-256-GCM, key from env), upsert <code>sheet_connections</code>; check the sheet is readable and record its title, tab names and header mapping.</li><li><code>/connect</code> form: paste the spreadsheet link (or spreadsheet id); on failure show a plain message and save nothing. Re-connect overwrites the token.</li><li>On first sign-in, create <code>profiles</code> with timezone and currency chosen by the owner (defaults from the browser, editable).</li><li><code>/</code> now requires a session; without one, the sign-in card shows.</li></ul>
+<p><strong>See on the phone:</strong> Google consent on the phone → back on the board → &quot;Connected: &lt;sheet title&gt;&quot; and your email.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Sign in on the phone; deny consent once → back on the sign-in card with a plain message; <code>select count(*) from sheet_connections</code> stays 0 for that user.</li><li>Service-role query: <code>left(refresh_token_ciphertext, 4)</code> is a cipher prefix, not <code>1//</code> (paste only the prefix). Decrypt test in a script returns a valid token (script output pasted).</li><li>RLS: create a second test user; with that user's JWT the anon client reads <strong>0 rows</strong> from the first user's <code>sheet_connections</code> and <code>profiles</code>.</li><li>Reconnect after removing the app in the Google account → next open shows &quot;Reconnect your sheet&quot;.</li><li>Connect a link to a sheet the account cannot read → error, nothing saved.</li></ul>
+<p><em>Why early: identity, OAuth scope and token handling are the least reversible non-data decisions, and the Google &quot;Testing&quot; status limits surface now rather than at owner 100.</em></p>
+<hr>
+<h3>Step 3 — The sheet contract and the board from real rows — 45 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Write the fixture's <strong>expected board</strong> first (rows, states, days late, total) as a table in <code>REPORT.md</code> — the test oracle.</li><li>Sheet adapter <code>lib/sheets.ts</code>: refresh access token (cached per request), one <code>values.batchGet</code> for <code>Tenants</code> + <code>Actions</code>, header-name lookup through the connection mapping.</li><li><code>lib/rules.ts</code> (first half): amount parser → integer minor units; payment state (balance ≤ 0 → paid; 0 &lt; paid &lt; due → part paid; paid = 0 → not paid); days late (due date in owner timezone, grace 0 placeholder); total still to collect = sum of positive balances of not-paid and part-paid tenants; promised amounts never inside the total.</li><li>Board page (server component): building sections → tenant rows (name, state pill, balance, <code>tel:</code> phone link, days late, stage), header with the total and &quot;as of HH:MM&quot;. Empty state, no-sheet state, permission-lost state.</li><li>Template sheet created and shared view-only for owners to copy.</li></ul>
+<p><strong>See on the phone:</strong> the one-page board: 3 building headings, 12 tenant rows, a state pill on each, and &quot;Still to collect: &lt;sum&gt;&quot; at the top.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Phone screenshot at 375 px; compare every row against the expected board: 12/12 tenants once each under the right building.</li><li>Hand-edit one <code>Amount Paid</code> cell in the sheet → reload the board → that row and the total change (freshness, PRD metric 3; A-10).</li><li>Break fixtures deliberately: a row with no phone → renders with a &quot;no phone&quot; marker, no crash; delete a header cell → plain &quot;sheet layout&quot; error; make the sheet private → &quot;Reconnect your sheet&quot; state.</li><li>Server log shows exactly <strong>one</strong> Google Sheets read per open (batchGet).</li><li><code>npm test</code>: parser cases (commas, currency symbol, blanks). Paste output.</li></ul>
+<hr>
+<h3>Step 4 — The money rules, proven — 40 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Finish <code>lib/rules.ts</code> and <code>lib/format.ts</code>: state, balance, days late, total, <code>Intl.NumberFormat</code> money and dates, the &quot;no paid with a non-zero balance&quot; guard (PRD A-12).</li><li>Vitest suite <code>rules.test.ts</code> encoding the boundary table.</li></ul>
+<p><strong>See on the phone:</strong> the same board, now showing the proven state, days-late counts and exact total.</p>
+<p><strong>Verification — <code>npm test</code> output pasted, all passing:</strong></p>
+<ul><li>amount paid exactly equals rent due → <strong>paid</strong>; one unit short → <strong>part paid</strong>; nothing paid → <strong>not paid</strong>.</li><li>due yesterday → 1 day late; due today → 0; grace switched to 3 → 0 on day 3, 1 on day 4.</li><li>paid → no days-late shown; part paid and late → days still counted.</li><li>total equals the hand-summed fixture total to the minor unit (the expected number is typed into the test by hand, not calculated by the code).</li><li>integer minor units: 0.10 + 0.20 equals 0.30 with no float drift.</li><li>a row whose paid amount is below 0 or whose due is blank → flagged invalid, never counted as paid.</li><li>Each test would fail if the rule were wrong (check: change the rule by hand, see the test go red, change it back).</li></ul>
+<hr>
+<h3>Step 5 — Log a call / log a promise; the stage moves — 45 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Two controls per row: <strong>Log call</strong> and <strong>Log promise</strong> (promise asks for a date — required; amount optional; note optional).</li><li>Server Action <code>logAction</code>: fresh sheet read → find the tenant row by Building + Tenant + Phone (none or ambiguous → refuse with a message) → insert <code>action_attempts</code> keyed by a client-generated UUID (unique index; a replay returns &quot;already done&quot;) → refresh token → <strong>one atomic <code>values.batchUpdate</code></strong>: append the <code>Actions</code> row, set the <code>Stage</code> cell in <code>Tenants</code>; money cells are never touched → re-read → return the fresh board.</li><li>Optimistic row update while saving; failure rolls the row back with a message.</li><li>Stages from <code>STAGES</code>: call → <code>Called</code>, promise → <code>Promised</code>.</li></ul>
+<p><strong>See on the phone:</strong> tap <strong>Log call</strong> on a tenant → the row's chase stage shows &quot;Called&quot; within a second; the payment state beside it does not change; &quot;Still to collect&quot; does not change.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Tap on the phone: at most 2 taps and at most 10 seconds (PRD metric 7); stopwatch + screenshot.</li><li>Double-tap test: two rapid taps → count of <code>Actions</code> rows increases by <strong>exactly 1</strong> (paste before/after counts).</li><li>Open the sheet beside the phone: <code>Actions</code> has one new row with local date-time, Building, Tenant, Action, Stage; <code>Tenants.Stage</code> updated; <code>Amount Paid</code> unchanged.</li><li>Total before equals total after (paste both numbers) — OPEN-11 decision held.</li><li>Reload the phone → stage persists. Hand-edit <code>Stage</code> in the sheet → reload → board shows the sheet's value (the sheet is the truth).</li><li>Fixture with two tenants of the same name in different buildings → correct row updated; same building + same name → refused with a plain message, sheet unchanged.</li><li>Revoke the Google grant mid-session → action fails with &quot;Reconnect your sheet&quot;; nothing half-written (batchUpdate is atomic).</li><li>Vitest: tenant-matching and idempotency-key tests.</li></ul>
+<hr>
+<h3>Step 6 — Payment changes travel from sheet to phone (and back, if asked) — 30 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>Board renders uncached on every request (<code>noStore</code>/dynamic), shows &quot;Updated HH:MM&quot; and a Refresh control.</li><li><strong>Only if OPEN-14 is answered &quot;record payments on the board&quot;:</strong> a &quot;Record payment&quot; action (amount paid to date) that writes <code>Amount Paid</code> in the same atomic, idempotent batchUpdate. Otherwise this is not built.</li></ul>
+<p><strong>See on the phone:</strong> change an <code>Amount Paid</code> cell in the sheet on a laptop → tap Refresh on the phone → the state pill and the total move by exactly that amount. (If the payment control was built: do the same from the phone.)</p>
+<p><strong>Verification</strong></p>
+<ul><li>Hand edit +1,000 paid on a not-paid tenant → refresh → state becomes part paid, total falls by exactly 1,000 (PRD metric 5).</li><li>Pay the remainder → state becomes paid, total falls to the expected number.</li><li>If the control exists: double-tap <code>Record payment</code> → <code>Amount Paid</code> equals the expected value once; overpayment shows paid with balance 0 and says so.</li><li>Two opens in a row after a sheet change both show the change (no cache).</li></ul>
+<hr>
+<h3>Step 7 — Phone finish: 375 px, contrast, tap targets, states, speed — 35 min</h3>
+<p><strong>Build</strong></p>
+<ul><li>375 px first, then 1440: one column, one corner radius, two fonts via <code>next/font</code> (not Inter/Roboto/Arial/system), inline SVG icons, colour + text on every state (never colour alone), ≥ 44 px tap targets, labels on one line, ≥ 56 px (phone) / 96 px (laptop) between sections.</li><li>States: loading, empty sheet, error, reconnect, sign-out.</li><li>One gentle fade-up, off under <code>prefers-reduced-motion</code>.</li><li>Contrast ratios computed by script and logged in <code>WORKLOG.md</code>.</li></ul>
+<p><strong>See on the phone:</strong> the finished one-page board, on your phone; screenshots at 375 and 1440.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Script/Playwright at 375 px: <code>document.documentElement.scrollWidth &lt;= innerWidth</code> (no sideways scroll), every button height ≥ 44, no label wraps — output pasted.</li><li>Contrast script: every text/background pair, ratio ≥ 4.5 (≥ 3 for text of 24 px or more) — output pasted.</li><li>First load on the phone within 3 seconds (PRD metric 11): five timed opens, median reported.</li><li>Look at both screenshots yourself and list what you fixed.</li></ul>
+<hr>
+<h3>Step 8 — Gates, runbook, handover — 20 min</h3>
+<p><strong>Build</strong></p>
+<ul><li><code>README.md</code> runbook: accounts, env var names, how to rotate the encryption key and reconnect, where logs live, how to copy the template to a new owner, and the production switches list (Vercel Pro, Google OAuth publish + verify, Supabase Pro, custom domain — <code>TECH-STACK.md</code> section 5).</li><li><code>/api/health</code> on a free external uptime check (optional).</li><li>Burst check: a script that runs 100 concurrent board loads against the sheet adapter stubbed with the fixture (no live Google calls) and reports p95 / errors; plus 20 real opens with the pilot account inside one minute (under the 60/min per-user limit).</li></ul>
+<p><strong>See on the phone:</strong> the live board URL, signed in, with the runbook in the repo.</p>
+<p><strong>Verification</strong></p>
+<ul><li>Run the whole exit checklist (section 4) end to end on the phone; paste evidence into <code>REPORT.md</code>.</li><li>Burst script: 0 errors, p95 &lt; 1.5 s; 20 real opens: 0 errors — paste output.</li><li>Sign out on the phone → board locked; sign back in → data back.</li></ul>
+<hr>
+<h2>3. Decisions most expensive to reverse — and where they happen</h2>
+<p>They are placed at the <strong>front</strong> of the order, while the sheet holds fixture rows or none: a change then costs minutes, not migrations.</p>
+<div class="tablewrap"><table><thead><tr><th>Decision</th><th>Step</th><th>Cost if reversed six months later</th></tr></thead><tbody><tr><td><strong>The sheet is the system of record, read live; the tab/column contract</strong></td><td>Step 3 (template locked) + Step 2 (mapping stored)</td><td>Migrate every owner's records + rewrite read/write/tests — the choice named in <code>TECH-STACK.md</code> §8</td></tr><tr><td><strong>Identity = Google sign-in carrying the Sheets scope via Supabase Auth; token encrypted in Postgres</strong></td><td>Step 2</td><td>Re-consent 100 owners, add an email vendor, migrate <code>sheet_connections</code></td></tr><tr><td><strong>One Supabase project, region chosen at creation</strong></td><td>Step 1</td><td>A region move means a new project, which the one-project rule makes a migration</td></tr><tr><td><strong>Next.js single app on Vercel; every sheet call server-side</strong></td><td>Step 1</td><td>Split frontend and API, move secrets, rewrite auth plumbing</td></tr><tr><td><strong>Stage = latest value in <code>Tenants.Stage</code> + append-only <code>Actions</code> rows</strong></td><td>Step 3 (template) + Step 5 (writes)</td><td>Cheap-ish: the append-only log already carries history, so OPEN-19 is a view, not a migration</td></tr><tr><td><strong>Write key = Building + Tenant + Phone</strong></td><td>Step 5</td><td>Ambiguous names become refusals; moving to an explicit <code>Tenant ID</code> column later is a template change + migration</td></tr></tbody></table></div>
+<hr>
+<h2>4. Exit criteria — tick these, not a feeling</h2>
+<p><strong>Phase A — foundations (Steps 1–2)</strong></p>
+<ul><li class="task"><span class="cb" aria-hidden="true"></span>The Vercel URL opens on a phone over mobile data and shows the sign-in card.</li><li class="task"><span class="cb" aria-hidden="true"></span>&quot;Continue with Google&quot; on the phone signs the owner in.</li><li class="task"><span class="cb" aria-hidden="true"></span>A test sheet is connected and its title shows on screen.</li><li class="task"><span class="cb" aria-hidden="true"></span>A second Google account reads 0 rows of the first owner's data (RLS evidence pasted).</li><li class="task"><span class="cb" aria-hidden="true"></span>The stored Google refresh token is ciphertext (prefix pasted), not a readable token.</li><li class="task"><span class="cb" aria-hidden="true"></span><code>npm run build</code> + grep of <code>.next/static</code> for every secret → 0 hits.</li></ul>
+<p><strong>Phase B — the morning picture (Steps 3–4)</strong></p>
+<ul><li class="task"><span class="cb" aria-hidden="true"></span>Fixture: 3 buildings, 12 tenants → 12 rows, right building, right state, once each, on the phone.</li><li class="task"><span class="cb" aria-hidden="true"></span>&quot;Still to collect&quot; equals the hand-computed fixture total to the minor unit.</li><li class="task"><span class="cb" aria-hidden="true"></span>State / days-late boundary tests pass (<code>npm test</code> output pasted).</li><li class="task"><span class="cb" aria-hidden="true"></span>Hand-edit in the sheet → reload → the board reflects it with no deploy.</li></ul>
+<p><strong>Phase C — the chase (Steps 5–6)</strong></p>
+<ul><li class="task"><span class="cb" aria-hidden="true"></span>On the phone, &quot;Log call&quot; is at most 2 taps / 10 seconds; the chase stage changes.</li><li class="task"><span class="cb" aria-hidden="true"></span>Payment state and &quot;Still to collect&quot; are unchanged by a call or a promise.</li><li class="task"><span class="cb" aria-hidden="true"></span>The sheet shows exactly one new <code>Actions</code> row with local date-time, and <code>Tenants.Stage</code> updated.</li><li class="task"><span class="cb" aria-hidden="true"></span>Two rapid taps produce exactly one <code>Actions</code> row.</li><li class="task"><span class="cb" aria-hidden="true"></span>A promise with a date saves and survives a reload.</li><li class="task"><span class="cb" aria-hidden="true"></span>Hand-edit of <code>Stage</code> in the sheet is what the next open shows.</li><li class="task"><span class="cb" aria-hidden="true"></span>A payment changed in the sheet moves the total by exactly that amount on refresh.</li></ul>
+<p><strong>Phase D — finish (Steps 7–8)</strong></p>
+<ul><li class="task"><span class="cb" aria-hidden="true"></span>At 375 px: one column, no horizontal scroll, every button ≥ 44 px, labels on one line.</li><li class="task"><span class="cb" aria-hidden="true"></span>Screenshots at 375 and 1440 looked at; fixes listed.</li><li class="task"><span class="cb" aria-hidden="true"></span>Contrast ratios computed and logged; all pairs pass.</li><li class="task"><span class="cb" aria-hidden="true"></span>Phone first load ≤ 3 s (median of 5).</li><li class="task"><span class="cb" aria-hidden="true"></span>100-user burst check: 0 errors, p95 &lt; 1.5 s.</li><li class="task"><span class="cb" aria-hidden="true"></span>Runbook in <code>README.md</code>; sign-out and reconnect verified on the phone.</li></ul>
+<hr>
+<h2>5. What we drop if we run short of time tonight</h2>
+<p>In this order — everything above the line still ships complete and tested:</p>
+<ol><li><strong>Never drop:</strong> Steps 1–5 and the verification tests of Steps 3–5. Nothing lower on this list is worth having without them.</li><li><strong>Drop first:</strong> Step 6's &quot;Record payment on the board&quot; control (≈ 15–20 min) — the sheet hand-edit path is already the PRD default for OPEN-14 and is verified in Step 3/6's refresh test.</li><li><strong>Drop:</strong> the promised-amount figure on its own line (≈ 5 min) — OPEN-11 already keeps promises out of the total.</li><li><strong>Drop:</strong> promise amount field — promise date only (≈ 5 min).</li><li><strong>Drop, from Step 7 only:</strong> motion/loading skeleton, then desktop polish, then the custom fonts (≈ 25 min). Keep: one column, ≥ 44 px, contrast, no horizontal scroll — those are never dropped.</li><li><strong>Drop:</strong> Step 8 burst script and uptime monitor (≈ 15 min). Keep: runbook.</li></ol>
+<p><strong>Floor tonight:</strong> if time ends after Step 4, the deliverable is still a phone-openable board reading the owner's real sheet with tested states, days late and total — PRD Phase 1, &quot;the morning picture&quot;. Step 5 is next morning.</p>
+<hr>
+<h2>6. Why this order catches mistakes early</h2>
+<ol><li><strong>Step 1</strong> proves the riskiest plumbing first: the deploy, the environment variables, the one Supabase project and its region.</li><li><strong>Step 2</strong> proves the external identity dance (Google consent, offline refresh token, test-user cap, RLS isolation) before any feature depends on it.</li><li><strong>Step 3</strong> locks the sheet contract and proves the read path — the single most expensive decision — while the sheet holds fixture rows only.</li><li><strong>Step 4</strong> proves the arithmetic that three PRD metrics depend on, with tests that can fail.</li><li><strong>Steps 5–6</strong> add the only writes (idempotent, atomic) on top of a read path already proven fresh and correct.</li><li><strong>Steps 7–8</strong> polish and gate — last, because none of it changes the architecture.</li></ol>
+<p>A mistake in the sheet contract found at Step 3 costs a fixture rewrite. The same mistake found at Step 8 would mean unwinding the read, the writes, the totals and the tests.</p>
+
+</main>
+<footer>Rendered from <code>IMPLEMENTATION-PLAN.md</code> on 20 Dec 2026. Source of truth is the markdown file; re-run <code>node tools/render-docs.mjs</code> after editing it.</footer>
+</body>
+</html>

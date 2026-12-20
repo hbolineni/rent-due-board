@@ -1,0 +1,98 @@
+RENTLEDGER
+Rent tracking for landlords with more than one building.
+
+ABOUT US
+
+We are a small team that sets up rent tracking for landlords who own several buildings.
+We work with landlords across Pune and Pimpri-Chinchwad who keep rent in notebooks and spreadsheets.
+That works until it doesn't. There is no ledger you can trust, you cannot see paid against unpaid at a glance, and overdue follow-up waits on you remembering to call.
+So we build three things for you: a rent entry form that writes every payment into one place, a rent due board that shows paid against unpaid across every building, and a weekly email that names the tenants to chase and goes out by itself.
+The notebook goes. The chasing stops depending on your memory.
+
+Talk to us: +91 98765 43210 (call or WhatsApp), hello@rentledger.in
+We answer Monday to Saturday, 10 am to 7 pm.
+
+QUESTIONS CUSTOMERS ASK
+
+1. What exactly do I get when I sign up?
+A rent entry form, a rent due board for every building, and a weekly email naming the tenants to chase. All three are set up and working before we hand over.
+
+2. Will this work for my buildings and tenants?
+If you own two, three or ten buildings and track rent yourself, yes. A landlord with three buildings and forty tenants is a normal customer for us.
+
+3. How is this better than my notebook or Excel sheet?
+One ledger instead of many. Paid and unpaid in one view instead of scroll and guess. And the follow-up list arrives on its own every week, instead of waiting for you to remember.
+
+4. How do I record a payment?
+Open the form, pick the tenant, enter the amount and the date, save. It takes under a minute and the board updates right away.
+
+5. What does the rent due board show me?
+Every building, every tenant, paid against unpaid, with the amount and how many days late. One screen, no scrolling through notebooks.
+
+6. How does the weekly email work?
+Every Monday at 8 am you get an email listing the tenants to chase, with their building, the amount due, and how many days late. It goes out by itself. It tells you who to chase; it does not message your tenants for you.
+
+7. Do I have to change how I collect rent?
+No. Keep taking cash, UPI or bank transfer the way you do now. You just record it in the form after it comes in.
+
+8. Can it handle part payments and late fees?
+Part payments, yes. You can add a note for a late fee. We do not calculate penalties for you.
+
+9. Can my manager or accountant use it too?
+Yes. You decide who gets access, and every entry is recorded against the person who made it.
+
+10. I already have dues in a notebook. Do those come across?
+Yes. During setup we bring your current building list, tenants and outstanding dues into the new ledger, so you do not start blank.
+
+11. What does it cost?
+Rs 16,000 to set up, then Rs 4,000 a month.
+
+12. What does the Rs 4,000 a month cover?
+The form, the board and the weekly email running for all your buildings, plus support on call and WhatsApp.
+
+13. Any hidden charges?
+No. One setup fee and one monthly fee. We do not charge per payment or per building inside what we set up with you.
+
+14. How long does setup take?
+Five to seven working days from the day we have your tenant list. Most landlords go live in the first week.
+
+15. How do I get started?
+Call or WhatsApp +91 98765 43210, or email hello@rentledger.in. We ask about your buildings and tenant count, then send you a one-page plan and the setup payment link.
+
+16. What do I need to give you at the start?
+Your building list, tenant names, phone numbers, monthly rent, and the dues you are carrying today. A photo of your notebook pages is fine.
+
+17. What happens right after I pay?
+We book a kickoff call within one working day, collect your details, build the form, board and email, test them with one month of your data, and show you the result before go live.
+
+18. Do you train me and my staff?
+Yes. A 30-minute call on your own data, plus a short one-page guide. If a new manager joins later, we train them at no extra cost.
+
+19. What if I get stuck or something breaks?
+Call or WhatsApp us in working hours and we fix it the same day. Small changes, like adding a building or a tenant, we do for you.
+
+20. Is there a lock-in? Can I stop?
+No lock-in. It runs month to month. Tell us 30 days ahead and we stop the monthly fee and hand over your data.
+
+GET STARTED
+
+Call or WhatsApp: +91 98765 43210
+Email: hello@rentledger.in
+Hours: Monday to Saturday, 10 am to 7 pm
+Area: Pune and Pimpri-Chinchwad, and nearby areas by arrangement
+
+THINGS I GUESSED (please check before you send this out)
+
+- Business name "RentLedger" and the tagline. You did not give a name.
+- Service area: Pune and Pimpri-Chinchwad.
+- Phone number +91 98765 43210 and email hello@rentledger.in are demo details.
+- Working hours: Monday to Saturday, 10 am to 7 pm.
+- Setup time of five to seven working days, and the Monday 8 am weekly email.
+- Payment: full setup fee at start, monthly fee from go-live. You did not state terms.
+- No lock-in, 30 days notice to stop.
+- Your ledger sits in a Google Sheet you own, and we bring existing dues across during setup.
+- Part payments supported; late fees are a note, not a calculation.
+- Manager and accountant logins are included.
+- The weekly email goes to you only; we do not send reminders to tenants.
+- Same-day support in working hours.
+- "No per-payment or per-building charges" — I read that from your flat price. Change it if it is not true.
